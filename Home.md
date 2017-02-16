@@ -8,7 +8,7 @@ In this project, we aim at writing a certifier for the Trace format based on a m
 
 # Resources
 
-The following describe the steps we plan to take:
+The following describes the steps we plan to take:
 [Roadmap](_roadmap.md)
 
 ## Online resources
