@@ -8,4 +8,10 @@ In this project, we aim at writing a certifier for the Trace format based on a m
 
 # Resources
 
+The following describe the steps we plan to take:
 [Roadmap](_roadmap.md)
+
+## Online resources
+
+* [A short paper](https://web.cs.wpi.edu/~guttman/cs521_website/deduction.pdf) about propositional sequent calculus and proof search.
+* [SWI-prolog reference manual](http://www.swi-prolog.org/pldoc/doc_for?object=manual)
