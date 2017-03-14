@@ -5,5 +5,6 @@
 * [Video Lectures] (https://www.cs.uoregon.edu/research/summerschool/summer12/curriculum.html) from an Oregon University summer course. I think the 4 on proof theory will be most relevant, but they're all pretty interesting. 
 
 
-Questions for next time: 
-[here] (https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
+# Questions for next time: 
+* [here](https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
+* setting milestones for subsequent steps?
