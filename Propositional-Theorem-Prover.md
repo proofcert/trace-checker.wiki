@@ -8,3 +8,4 @@
 # Questions for next time: 
 * [here](https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
 * setting milestones for subsequent steps?
+* question about formula on page 8
