@@ -33,3 +33,4 @@ In the mean time this exercise helped me get the hang of lists much better than 
 * question about formula on page 8
 * should I understand the [cut](http://www.cs.brandeis.edu/~cs112/2006-cs112/docs/Girard-SequentsChapter.pdf) rule?
 * do we mind that the select\3 method is nondeterministic when there are multiple instances of elem? 
+* don't fully understand what's going on with trace of a basic query for the theorem proover
