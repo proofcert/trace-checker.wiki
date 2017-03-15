@@ -23,6 +23,7 @@
     ``reve(Tail,New).``
 
 Here are some of my approaches so far; none work. testrev and rev1 I now know don't work because I hadn't fully understood that [Head|Tail] notation treats Head as an object and Tail as a list. The others I'm still working on to see why they don't work.
+In the mean time this exercise helped me get the hang of lists much better than before!
 
 
 
