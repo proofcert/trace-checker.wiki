@@ -32,3 +32,4 @@ In the mean time this exercise helped me get the hang of lists much better than 
 * setting milestones for subsequent steps?
 * question about formula on page 8
 * should I understand the [cut](http://www.cs.brandeis.edu/~cs112/2006-cs112/docs/Girard-SequentsChapter.pdf) rule?
+* do we mind that the select\3 method is nondeterministic when there are multiple instances of elem? 
