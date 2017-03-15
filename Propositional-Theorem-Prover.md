@@ -6,6 +6,25 @@
 
 ### Challenges/Steps:
 * Still having some trouble conceptualizing recursion in prolog. I'll try implementing a list reversal algorithm to help me understand it better. 
+``rev([],L) :- print('reached base case'), nl, print(L). %end case? ``
+``rev([L|Rest],NL) :- append([NL],[L],New), rev(Rest,New), print(New).``
+
+``testrev([First|[]],[First]). %end case is there's only one element in the list, returns that element.``
+``testrev([First|Rest],[Algo]) :- testrev([Rest],[Algo|First]).``
+
+``rev1([],[L], print([L]). %end case? ``
+``rev1([L|Rest],[NL]) :- rev([Rest],[NL|L]).``
+
+``one([L1|Rest],New) :- append(Rest,[L1],New).``
+
+``reve([A|[]],B) :- append(B,[A],New), print('reversed: '), print(New).``
+``reve([Head|Tail],B) :- ``
+    ``append(B, [Head], New), ``
+    ``reve(Tail,New).``
+
+Here are some of my approaches so far; none work. testrev and rev1 I now know don't work because I hadn't fully understood that [Head|Tail] notation treats Head as an object and Tail as a list. The others I'm still working on to see why they don't work.
+
+
 
 ### Questions for next time: 
 * [here](https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
