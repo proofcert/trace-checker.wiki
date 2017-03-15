@@ -30,3 +30,4 @@ Here are some of my approaches so far; none work. testrev and rev1 I now know do
 * [here](https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
 * setting milestones for subsequent steps?
 * question about formula on page 8
+* should I understand the [cut](http://www.cs.brandeis.edu/~cs112/2006-cs112/docs/Girard-SequentsChapter.pdf) rule?
