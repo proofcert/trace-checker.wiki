@@ -29,8 +29,14 @@ In the mean time this exercise helped me get the hang of lists much better than 
 
 ### Questions for next time: 
 * [here](https://www.youtube.com/watch?v=nw0JAF79gYI), will I need to understand the up and down arrows and what they imply? 
+    + Yes, the up and down arrows are a way to reduce the proof space and are similar, as far as I can see, to the idea of [focusing](http://www.lix.polytechnique.fr/Labo/Dale.Miller/papers/tcs09fixed.pdf) 
 * setting milestones for subsequent steps?
+    + Yes, we should discuss it next time. In principal, once you have a working theorem prover, we need to start paying attention to the trace format.
 * question about formula on page 8
+    + Which formula is it?
 * should I understand the [cut](http://www.cs.brandeis.edu/~cs112/2006-cs112/docs/Girard-SequentsChapter.pdf) rule?
+    + Yes, the cut rule is essential to what we try to obtain.
 * do we mind that the select\3 method is nondeterministic when there are multiple instances of elem? 
+    + If you use select to ND choose a formula to work on, then yes, since we do not care which one to process and using select will duplicate the search space, in case of failure. It would be best to tackle the first, non-atomic, formula while taking care of covering all formulas once.
 * don't fully understand what's going on with trace of a basic query for the theorem proover
+    + We should look at it next time
