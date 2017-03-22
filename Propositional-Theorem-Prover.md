@@ -44,4 +44,5 @@ In the mean time this exercise helped me get the hang of lists much better than 
 
 
 ###Questions for next next time:
-* just implemented the proover using the select function this time, but just realized I don't think it makes a difference
+* just implemented the proover using the select function this time, but just realized I don't think it makes a difference?
+* negation rule
