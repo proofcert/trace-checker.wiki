@@ -41,3 +41,7 @@ In the mean time this exercise helped me get the hang of lists much better than 
     + If you use select to ND choose a formula to work on, then yes, since we do not care which one to process and using select will duplicate the search space, in case of failure. It would be best to tackle the first, non-atomic, formula while taking care of covering all formulas once.
 * don't fully understand what's going on with trace of a basic query for the theorem proover
     + We should look at it next time
+
+
+###Questions for next next time:
+* just implemented the proover using the select function this time, but just realized I don't think it makes a difference
