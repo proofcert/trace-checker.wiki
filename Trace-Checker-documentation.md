@@ -1,6 +1,6 @@
-##Format explanation
+## Format explanation
 
-##Proof of soundness
+## Proof of soundness
 
-##Example sat & unsat problems
+## Example sat & unsat problems
 
