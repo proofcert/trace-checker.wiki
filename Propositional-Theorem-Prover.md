@@ -46,42 +46,42 @@ In the mean time this exercise helped me get the hang of lists much better than 
 ###Testing and Optimizing 
 * Finally works, but it's very inefficient. Now, I need to create a bunch more tests and also make it more efficient. 
 Here's the code currently: 
-%axiom
-difcheck(Gamma,Delta) :- 
-    member(atom(P),Gamma),
-    member(atom(P),Delta).
+`%axiom`
+`difcheck(Gamma,Delta) :- `
+    `member(atom(P),Gamma),`
+    `member(atom(P),Delta).`
     
-difcheck(Gamma,Delta) :- member(false,Gamma).
+`difcheck(Gamma,Delta) :- member(false,Gamma).`
 
-%disjunction
-difcheck(Gamma,Delta) :-
-    select(or(A,B),Delta,Delta1),
-    append(Delta1,[A,B],NewDelta), %this doesn't really need to be append, I could attach both at the beginning possibly
-    difcheck(Gamma,NewDelta).
+`%disjunction`
+`difcheck(Gamma,Delta) :-`
+    `select(or(A,B),Delta,Delta1),`
+    `append(Delta1,[A,B],NewDelta), %this doesn't really need to be append, I could attach both at the beginning possibly`
+    `difcheck(Gamma,NewDelta).`
     
-difcheck(Gamma,Delta) :-
-    select(or(A,B),Gamma,Gamma1),
-    difcheck([A|Gamma1],Delta),
-    difcheck([B|Gamma1],Delta).
+`difcheck(Gamma,Delta) :-`
+    `select(or(A,B),Gamma,Gamma1),`
+    `difcheck([A|Gamma1],Delta),`
+    `difcheck([B|Gamma1],Delta).`
     
 
-%conjunction    
-difcheck(Gamma,Delta) :-
-    select(and(A,B),Gamma,Gamma1),
-    append(Gamma1,[A,B],NewGamma),
-    difcheck(NewGamma,Delta).
+`%conjunction    `
+`difcheck(Gamma,Delta) :-`
+    `select(and(A,B),Gamma,Gamma1),`
+    `append(Gamma1,[A,B],NewGamma),`
+    `difcheck(NewGamma,Delta).`
     
-difcheck(Gamma,Delta) :-
-    select(and(A,B),Delta,Delta1),
-    difcheck(Gamma,[A|Delta1]),
-    difcheck(Gamma,[B|Delta1]).
+`difcheck(Gamma,Delta) :-`
+    `select(and(A,B),Delta,Delta1),`
+    `difcheck(Gamma,[A|Delta1]),`
+    `difcheck(Gamma,[B|Delta1]).`
  
-%if   -- this isn't the rule they define 
-difcheck(Gamma,Delta) :-
-    select(ifthen(A,B),Delta,Delta1),
-    difcheck([A|Gamma],[B|Delta]).
+`%if   -- this isn't the rule they define `
+`difcheck(Gamma,Delta) :-`
+    `select(ifthen(A,B),Delta,Delta1),`
+    `difcheck([A|Gamma],[B|Delta]).`
 
-difcheck(Gamma,Delta) :-
-    select(ifthen(A,B),Gamma,Delta),
-    difcheck(Gamma,[A|Delta]),
-    difcheck([B|Gamma],Delta).
+`difcheck(Gamma,Delta) :-`
+    `select(ifthen(A,B),Gamma,Delta),`
+    `difcheck(Gamma,[A|Delta]),`
+    `difcheck([B|Gamma],Delta).`
