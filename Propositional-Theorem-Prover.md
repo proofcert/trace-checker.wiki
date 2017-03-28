@@ -46,6 +46,7 @@ In the mean time this exercise helped me get the hang of lists much better than 
 ###Testing and Optimizing 
 * Finally works, but it's very inefficient. Now, I need to create a bunch more tests and also make it more efficient. 
 Here's the code currently: 
+
 `%axiom`
 `difcheck(Gamma,Delta) :- `
     `member(atom(P),Gamma),`
@@ -79,9 +80,10 @@ Here's the code currently:
 `%if   -- this isn't the rule they define `
 `difcheck(Gamma,Delta) :-`
     `select(ifthen(A,B),Delta,Delta1),`
-    `difcheck([A|Gamma],[B|Delta]).`
+    `difcheck([A|Gamma],[B|Delta1]).`
 
 `difcheck(Gamma,Delta) :-`
-    `select(ifthen(A,B),Gamma,Delta),`
-    `difcheck(Gamma,[A|Delta]),`
-    `difcheck([B|Gamma],Delta).`
+    `select(ifthen(A,B),Gamma,Gamma1),`
+    `difcheck(Gamma1,[A|Delta]),`
+    `difcheck([B|Gamma1],Delta).`
+    
