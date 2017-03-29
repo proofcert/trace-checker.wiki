@@ -43,7 +43,7 @@ In the mean time this exercise helped me get the hang of lists much better than 
     + We should look at it next time
 
 
-###Testing and Optimizing 
+
 * Finally works, but it's very inefficient. Now, I need to create a bunch more tests and also make it more efficient. 
 Here's the code currently: 
 
@@ -106,3 +106,6 @@ The following tests work:
 `test12 :- difcheck([],[x(something)]). %false`
 `test13 :- difcheck([x(one)],[and(x(a),x(one))]). %false`
 `test14 :- difcheck([ifthen(x(a),false)],[x(a)]). %false`
+
+### Optimizing
+My function for checking if the head of the list is an atomic formula doesn't work, and I noticed something weird while working on it. 
