@@ -109,3 +109,8 @@ The following tests work:
 
 ### Optimizing
 Yesterday I realized I'd been misinterpreting 'atom' the whole time - I thought it was a function we defined arbitrarily, when in fact it is a prolog keyword. Based on this misunderstanding I had substituted x for atom to save myself the typing; once I realized my mistake I went through and fixed the code accordingly, however my tests initially worked and now don't... until I can figure out why, I guess I'll stick with my weird x function to identify atoms.
+This is the problem: 
+
+` Call: (11) difcheck([a, b], [b]) ? creep`
+   `Call: (12) lists:member(atom(_906), [a, b]) ? creep`
+   `Fail: (12) lists:member(atom(_906), [a, b]) ? creep`
