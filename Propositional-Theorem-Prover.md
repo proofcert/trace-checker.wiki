@@ -86,4 +86,23 @@ Here's the code currently:
     `select(ifthen(A,B),Gamma,Gamma1),`
     `difcheck(Gamma1,[A|Delta]),`
     `difcheck([B|Gamma1],Delta).`
-    
+   
+### Testing 
+The following tests work: 
+
+`test1 :- difcheck([and(x(a),x(b))],[x(c),or(x(a),x(b))]). %true`
+`test2 :- difcheck([x(a),x(b),Delta],[and(x(a),x(b)),Delta]). %true`
+
+`test3 :- difcheck([and(x(a),x(b))],[and(x(b),x(a))]). %true`
+`test4 :- difcheck([or(x(a),x(b))],[or(x(b),x(a))]). %true`
+
+`test5 :- difcheck([or(x(a),x(b))],[x(a),x(b)]). %should be true`
+`test6 :- difcheck([or(x(a),x(b))],[and(x(a),x(b))]). %should be false `
+`test7 :- difcheck([ifthen(x(a),x(b)),x(b)],[x(a)]). %should be false`
+`test8 :- difcheck([x(a),ifthen(x(a),x(b))],[x(b)]). %true`
+`test9 :- difcheck([ifthen(ifthen(x(a),x(b)),x(a))],[x(a)]). %true`
+`test10 :- difcheck([],[ifthen(ifthen(ifthen(x(a),false),false),x(a))]). %true`
+`test11 :- difcheck([],[ifthen(ifthen(ifthen(ifthen(x(a),x(b)),x(b)),x(b)),ifthen(x(a),x(b)))]). %true`
+`test12 :- difcheck([],[x(something)]). %false`
+`test13 :- difcheck([x(one)],[and(x(a),x(one))]). %false`
+`test14 :- difcheck([ifthen(x(a),false)],[x(a)]). %false`
