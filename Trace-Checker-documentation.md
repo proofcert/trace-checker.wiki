@@ -4,7 +4,7 @@
 * trace: compact representation of general resolution proof, consisting of chains and original clauses (original as opposed to derived -- also, the chains can include derived clauses) 
 * chains: parts of the proof that are themselves regular input resolution proofs
 * learned clauses: ?
-* CNF: ?
+* CNF: ? has to do with internal representation
 * DPLL: ?
 * chain input clauses are called antecedents 
 * final resolvent is just referred to as resolvent (but understand "resolvent" a bit better)
@@ -13,6 +13,19 @@
 
 ## Syntax
 * chains do not need to be sorted 
+Clause definition: index (unique positive number), literals, 0; antecedents, 0.
+
+Example given:
+3 1 -2 0 0 
+This is an original clause: index 3, literals 1, -2, terminates in 0. The list of antecedents is empty. 
+
+5 1 0 3 1 0
+This is a derived clause with index 5, literal 1, and derived from resolution of clauses 1 and 3.
+
+I'm sure there's a more elegant way to put it, but "resolving a literal" with another literal seems to be simply taking the literal that is common to both of them. By this measure, if we have 
+1 7 77 0 0
+2 -7 77 0 0
+The resolution of those two would be: 3 77 0 1 2
 
 "Furthermore, trivial clauses and clauses with multiple occurrences of the
 same literal can not be resolved.  The list of antecedents is not allowed
@@ -32,3 +45,4 @@ Anyway once I get it working, I should be able to use some of the "Basic Test Pr
 
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
+This [paper](http://imada.sdu.dk/~petersk/grit/paper.pdf)'s format might not be identical, but they provide a good introduction to general considerations for SAT problems 
