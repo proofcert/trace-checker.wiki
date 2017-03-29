@@ -108,4 +108,4 @@ The following tests work:
 `test14 :- difcheck([ifthen(x(a),false)],[x(a)]). %false`
 
 ### Optimizing
-My function for checking if the head of the list is an atomic formula doesn't work, and I noticed something weird while working on it. 
+Yesterday I realized I'd been misinterpreting 'atom' the whole time - I thought it was a function we defined arbitrarily, when in fact it is a prolog keyword. Based on this misunderstanding I had substituted x for atom to save myself the typing; once I realized my mistake I went through and fixed the code accordingly, however my tests initially worked and now don't... until I can figure out why, I guess I'll stick with my weird x function to identify atoms.
