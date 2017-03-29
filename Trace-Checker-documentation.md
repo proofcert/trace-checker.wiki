@@ -27,6 +27,8 @@ Tried compiling as they [suggest](http://fmv.jku.at/booleforce/README), but when
 *** configure: can not compile 'sizeoflong.c'
 logout" and am not able to restart things. I'll revisit this issue soon.
 
+Anyway once I get it working, I should be able to use some of the "Basic Test Problems" from [here](http://www.cs.miami.edu/~tptp/TPTP/QuickGuide/)
+
 
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
