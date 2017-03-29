@@ -114,3 +114,12 @@ This is the problem:
 ` Call: (11) difcheck([a, b], [b]) ? creep`
    `Call: (12) lists:member(atom(_906), [a, b]) ? creep`
    `Fail: (12) lists:member(atom(_906), [a, b]) ? creep`
+
+Ah, figured it out - the base case needs to be called like so: 
+
+`difcheck(Gamma,Delta) :- `
+    `member(P,Gamma),`
+    `member(P,Delta),`
+    `atom(P).`
+
+Note to self: figure out later why test1 and test11 (identical functions) have different number of successful terminations?
