@@ -4,6 +4,7 @@
 --  this was helpful because it explained thoroughly the syntax that other sources assume you know already. 
 * [Video Lectures] (https://www.cs.uoregon.edu/research/summerschool/summer12/curriculum.html) from an Oregon University summer course. I think the 4 on proof theory will be most relevant, but they're all pretty interesting. 
 * This short online [tutorial](http://logitext.mit.edu/tutorial) helps think about the sequent calculus. I found it once I already understood the formulas mostly, but anyone just starting out I encourage to check it out. 
+* Tips on prolog efficiency: http://ai.vub.ac.be/~ydehauwe/decl_prog/papers/EfficientProlog.pdf 
 
 ### Challenges/Steps:
 * Still having some trouble conceptualizing recursion in prolog. I'll try implementing a list reversal algorithm to help me understand it better. 
