@@ -15,3 +15,4 @@ The following describes the steps we plan to take:
 
 * [A short paper](https://web.cs.wpi.edu/~guttman/cs521_website/deduction.pdf) about propositional sequent calculus and proof search.
 * [SWI-prolog reference manual](http://www.swi-prolog.org/pldoc/doc_for?object=manual)
+* this UCSD [course](https://www.coursera.org/learn/advanced-algorithms-and-complexity/lecture/L47nL/3-sat-to-independent-set) introduces the principles of SAT solvers in a few lessons.
