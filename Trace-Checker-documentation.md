@@ -42,6 +42,9 @@ logout" and am not able to restart things. I'll revisit this issue soon.
 
 Anyway once I get it working, I should be able to use some of the "Basic Test Problems" from [here](http://www.cs.miami.edu/~tptp/TPTP/QuickGuide/)
 
+## Using tracechecker/booleforce
+* To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
+
 
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
