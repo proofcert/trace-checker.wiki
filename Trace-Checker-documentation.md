@@ -4,11 +4,11 @@
 * trace: compact representation of general resolution proof, consisting of chains and original clauses (original as opposed to derived -- also, the chains can include derived clauses) 
 * chains: parts of the proof that are themselves regular input resolution proofs
 * learned clauses: ?
-* CNF: ? has to do with internal representation
-* DPLL: ?
+* CNF: conjunctive normal form
+* DPLL: backtracking based search algorithm
 * chain input clauses are called antecedents 
 * final resolvent is just referred to as resolvent (but understand "resolvent" a bit better)
-* Kleene star operation: ?
+* Kleene star operation: V* is the set of all strings over symbols in V, plus the empty string.
 
 
 ## Syntax
