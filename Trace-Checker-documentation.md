@@ -49,3 +49,5 @@ Anyway once I get it working, I should be able to use some of the "Basic Test Pr
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
 This [paper](http://imada.sdu.dk/~petersk/grit/paper.pdf)'s format might not be identical, but they provide a good introduction to general considerations for SAT problems 
+
+# Traces of example problems
