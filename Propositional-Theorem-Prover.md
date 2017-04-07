@@ -165,5 +165,11 @@ Ah, figured it out - the base case needs to be called like so:
     `difcheck(Gamma,Delta,NewPositives),`
     `difcheck(NewGamma,Delta,Positives).`
 
+Note: this code worked before but now doesn't, I think something I did while getting booleforce to work must've messed it up somehow. 
+Now consulting the file gets: ERROR: /home/ubuntu/workspace/proof51.pl:7:44: Syntax error: Operator priority clash 
+And trying to run the tests gets: ERROR: Note: some frames are missing due to last-call optimization.
+ERROR: Re-run your program in debug mode (:- debug.) to get more detail.
+I will come back to this soon and fix it.
+
 ## Soon to come: the same concept, implemented using Prolog's dynamic database instead of a separate list. 
     
