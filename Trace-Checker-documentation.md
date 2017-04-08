@@ -41,6 +41,7 @@ for the resolvent."
 
 ## Traces of example problems
 * Currently getting "libboolefoce: printing of resolution trace not supported" written in the file specified for trace output. Tried -t and -T options for ./booleforce command, as well as rerunning ./configure with the --trace flag. Will continue working on this. It's worth noting I may have messed something up while trying the fix the WError problem.
+Thanks to the message I'm getting, I am trying to find where in the library the message comes from so I can see what is the problem. I found this command: "ar tv filename.a" from [this](http://stackoverflow.com/questions/5965171/what-is-a-file-with-extension-a) question. Then the libbooleforce.a file consists of the various o files (which would probably have been obvious if I was familiar with C, oh well). I also can't read the .o files currently... To see what's in them I tried "objdump -D filename.o" which worked, but I don't understand what I'm seeing.
 
 
 ## Using tracechecker/booleforce
