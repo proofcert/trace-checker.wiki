@@ -44,6 +44,8 @@ for the resolvent."
 Thanks to the message I'm getting, I am trying to find where in the library the message comes from so I can see what is the problem. I found this command: "ar tv filename.a" from [this](http://stackoverflow.com/questions/5965171/what-is-a-file-with-extension-a) question. Then the libbooleforce.a file consists of the various o files (which would probably have been obvious if I was familiar with C, oh well). I also can't read the .o files currently... To see what's in them I tried "objdump -D filename.o" which worked, but I don't understand what I'm seeing.
 * Oddly, when I run the same command but with a satisfiable problem, there is nothing written in the selected output file at all. I'm sure I'm missing something simple here...
 
+Ah, nevermind, the message is being written from the booleforce.c file which I can read already. The code is in an else block that occurs when not #ifdef BOOLEFORCE_TRACE. So booleforce_trace is undefined, I guess, but I'm not sure why. 
+
 
 ## Using tracechecker/booleforce
 * To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
