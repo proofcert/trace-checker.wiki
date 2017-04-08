@@ -40,12 +40,15 @@ for the resolvent."
 [This](https://github.com/domoritz/SoSAT/tree/master/instances) repo on github
 
 ## Traces of example problems
+* Currently getting "libboolefoce: printing of resolution trace not supported" written in the file specified for trace output. Tried -t and -T options for ./booleforce command, as well as rerunning ./configure with the --trace flag. Will continue working on this. It's worth noting I may have messed something up while trying the fix the WError problem.
+
 
 ## Using tracechecker/booleforce
 * To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
 * note to self: opening compressed files: tar -xzf downloaded_file.tar.gz 
 * Checked booleforce on several randomly selected SAT problems from uf20-91. CHecked random unsat problems from uuf175-753. Booleforce requires removing a space in the first line, and the last two lines. Otherwise works as expected!
 If I later want to test more efficiently, I should write a small program that makes those modifications automatically and also runs booleforce on the resulting file.
+
 
 
 Sources: 
