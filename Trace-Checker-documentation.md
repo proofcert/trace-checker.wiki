@@ -45,7 +45,7 @@ for the resolvent."
 * To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
 * note to self: opening compressed files: tar -xzf downloaded_file.tar.gz 
 * Checked booleforce on several randomly selected SAT problems from uf20-91. Booleforce requires removing a space in the first line, and the last two lines. Otherwise works as expected!
-
+If I later want to test more efficiently, I should write a small program that makes those modifications automatically and also runs booleforce on the resulting file.
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
 This [paper](http://imada.sdu.dk/~petersk/grit/paper.pdf)'s format might not be identical, but they provide a good introduction to general considerations for SAT problems 
