@@ -46,6 +46,31 @@ Thanks to the message I'm getting, I am trying to find where in the library the 
 
 Ah, nevermind, the message is being written from the booleforce.c file which I can read already. The code is in an else block that occurs when not #ifdef BOOLEFORCE_TRACE. So booleforce_trace is undefined, I guess, but I'm not sure why. 
 
+In the mean time, I can still continue working on the prolog and python programs using this example from [this](http://www.satcompetition.org/2013/certunsat.shtml) page:   
+p cnf 4 8  
+ 1  2 -3 0  
+-1 -2  3 0  
+ 2  3 -4 0  
+-2 -3  4 0  
+ 1  3  4 0  
+-1 -3 -4 0  
+-1  2  4 0  
+ 1 -2 -4 0  
+
+1  1  2 -3 0 0  
+ 2 -1 -2  3 0 0  
+ 3  2  3 -4 0 0  
+ 4 -2 -3  4 0 0  
+ 5  1  3  4 0 0  
+ 6 -1 -3 -4 0 0  
+ 7 -1  2  4 0 0  
+ 8  1 -2 -4 0 0  
+ 9  1  2  0 1 3 5 0    
+10  1  0  9 4 5 8 0  
+11  2  0  9 3 6 7 0  
+12  0 10 11 2 4 6 0  
+
+
 
 ## Using tracechecker/booleforce
 * To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
