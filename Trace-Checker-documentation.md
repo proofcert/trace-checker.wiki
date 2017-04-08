@@ -35,8 +35,7 @@ for the resolvent."
 
 ## Proof of soundness
 
-## Example sat & unsat problems
-Some of the "Basic Test Problems" from [here](http://www.cs.miami.edu/~tptp/TPTP/QuickGuide/);       
+## Example sat & unsat problems     
 [Benchmark problems](http://www.cs.ubc.ca/~hoos/SATLIB/benchm.html);    
 [This](https://github.com/domoritz/SoSAT/tree/master/instances) repo on github
 
