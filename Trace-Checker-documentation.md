@@ -36,11 +36,10 @@ for the resolvent."
 ## Proof of soundness
 
 ## Example sat & unsat problems
-Tried compiling as they [suggest](http://fmv.jku.at/booleforce/README), but when I follow their directions, I get "booleforce-1.2/configure: line 166: gcc: command not found
-*** configure: can not compile 'sizeoflong.c'
-logout" and am not able to restart things. I'll revisit this issue soon.
-
-Anyway once I get it working, I should be able to use some of the "Basic Test Problems" from [here](http://www.cs.miami.edu/~tptp/TPTP/QuickGuide/)
+Some of the "Basic Test Problems" from [here](http://www.cs.miami.edu/~tptp/TPTP/QuickGuide/)
+[Benchmark problems](http://www.cs.ubc.ca/~hoos/SATLIB/benchm.html)
+[This](https://github.com/domoritz/SoSAT/tree/master/instances) repo on github
+## Traces of example problems
 
 ## Using tracechecker/booleforce
 * To write the trace into a file, given some input problem: ./booleforce -T out < in (thanks to Tomer!) 
@@ -49,5 +48,3 @@ Anyway once I get it working, I should be able to use some of the "Basic Test Pr
 Sources: 
 [Readme file](http://fmv.jku.at/tracecheck/README.tracecheck)
 This [paper](http://imada.sdu.dk/~petersk/grit/paper.pdf)'s format might not be identical, but they provide a good introduction to general considerations for SAT problems 
-
-# Traces of example problems
