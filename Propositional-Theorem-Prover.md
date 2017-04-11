@@ -124,52 +124,11 @@ Ah, figured it out - the base case needs to be called like so:
     `atom(P).`
 
 ## Somewhat more efficient version, using a separate list for positive atoms (still passes all tests): 
+(note: fixed some errors, added more tests and added the not rules from [this](http://logitext.mit.edu/tutorial) page)
+What is horizontal rue?
+***
 
-`%axiom`
-`difcheck(Gamma,Delta,Positives) :- `
-    `member(P,Gamma),`
-    `member(P,Positives).`
-    
-`difcheck(Gamma,Delta,Positives) :- member(false,Gamma).`
 
-`%disjunction`
-`difcheck(Gamma,[or(A,B)|Delta],Positives) :-`
-    `append(Positives,[A,B],NewPositives), %this doesn't really need to be append, I could attach both at the beginning possibly`
-    `difcheck(Gamma,Delta,NewPositives).`
-    
-`difcheck([or(A,B)|Gamma],Delta,Positives) :-`
-    `append(Gamma,[A],Gamma1),`
-    `append(Gamma,[B],Gamma2),`
-    `difcheck(Gamma1,Delta,Positives),`
-    `difcheck(Gamma2,Delta,Positives).`
-    
-
-`%conjunction    `
-`difcheck([and(A,B)|Gamma],Delta,Positives) :-`
-    `append(Gamma,[A,B],NewGamma),`
-    `difcheck(NewGamma,Delta,Positives).`
-    
-`difcheck(Gamma,[and(A,B)|Delta],Positives) :-`
-    `append(Positives,[A],Positives1),`
-    `append(Positives,[B],Positives2),`
-    `difcheck(Gamma,Delta,Positives1),`
-    `difcheck(Gamma,Delta,Positives2).`
- 
-`%if   --`
-`difcheck(Gamma,[ifthen(A,B)|Delta],Positives) :-`
-    `append(Gamma,[A],NewGamma), append(Positives,[B],NewPositives),`
-    `difcheck(NewGamma,Delta,NewPositives).`
-
-`difcheck([ifthen(A,B)|Gamma],Delta,Positives) :-`
-    `append(Positives,[A],NewPositives), append(Gamma,[B],NewGamma),`
-    `difcheck(Gamma,Delta,NewPositives),`
-    `difcheck(NewGamma,Delta,Positives).`
-
-Note: this code worked before but now doesn't, I think something I did while getting booleforce to work must've messed it up somehow. 
-Now consulting the file gets: ERROR: /home/ubuntu/workspace/proof51.pl:7:44: Syntax error: Operator priority clash 
-And trying to run the tests gets: ERROR: Note: some frames are missing due to last-call optimization.
-ERROR: Re-run your program in debug mode (:- debug.) to get more detail.
-I will come back to this soon and fix it.
 
 ## Soon to come: the same concept, implemented using Prolog's dynamic database instead of a separate list. 
     
