@@ -125,66 +125,67 @@ Ah, figured it out - the base case needs to be called like so:
 
 ## Somewhat more efficient version, using a separate list for positive atoms (still passes all tests): 
 (note: fixed some errors, added more tests and added the not rules from [this](http://logitext.mit.edu/tutorial) page)
-%start
-difcheck(Gamma,Delta) :- 
-    append(Gamma,[0],GammaWithStop), 
-    difcheck(GammaWithStop,Delta,[]).
+Question to decide later (applies to assert version as well): more efficient to have multiple rules for moving atoms to Positives/asserting the atom, vs. moving a nonatomic formula to Delta? Or to move all atomic and nonatomic clauses to delta and rely solely on the one rule that then moves atoms from delta to positives? 
+`%start`
+`difcheck(Gamma,Delta) :- `
+    `append(Gamma,[0],GammaWithStop), `
+    `difcheck(GammaWithStop,Delta,[]).`
 
-%axiom
-difcheck(Gamma,Delta,Positives) :- 
-    member(x(P),Gamma),
-    member(x(P),Positives).
+`%axiom`
+`difcheck(Gamma,Delta,Positives) :- `
+    `member(x(P),Gamma),`
+    `member(x(P),Positives).`
     
-difcheck(Gamma,Delta,Positives) :- member(false,Gamma).
+`difcheck(Gamma,Delta,Positives) :- member(false,Gamma).`
 
-%moving formulas that are already atoms from Delta to positives  
-difcheck(Gamma,[x(P)|Delta],Positives) :- 
-    append(Positives,[x(P)],NewPositives),
-    difcheck(Gamma,Delta,NewPositives).
+`%moving formulas that are already atoms from Delta to positives  `
+`difcheck(Gamma,[x(P)|Delta],Positives) :- `
+    `append(Positives,[x(P)],NewPositives),`
+    `difcheck(Gamma,Delta,NewPositives).`
 
-%moving negative formulas  %was this supposed to be just for atoms though?
-difcheck(Gamma,[not(P)|Delta],Positives) :- difcheck([P|Gamma],Delta,Positives).  
+`%moving negative formulas  %was this supposed to be just for atoms though?`
+`difcheck(Gamma,[not(P)|Delta],Positives) :- difcheck([P|Gamma],Delta,Positives).  `
 
-difcheck([not(P)|Gamma],Delta,Positives) :- difcheck(Gamma,[P|Delta],Positives).
+`difcheck([not(P)|Gamma],Delta,Positives) :- difcheck(Gamma,[P|Delta],Positives).`
 
 
-%disjunction
+`%disjunction`
 
-difcheck(Gamma,[or(x(A),x(B))|Delta],Positives) :-
-    append(Positives,[x(A),x(B)],NewPositives), 
-    difcheck(Gamma,Delta,NewPositives).
-difcheck(Gamma,[or(A,B)|Delta],Positives) :- %the case where one of A/B is atomic but not the other is covered by moving   
-    append(Delta,[A,B],NewDelta),  %atoms to Positives above. but would be more efficient to have more rules?  
-    difcheck(Gamma,NewDelta,Positives).
+`difcheck(Gamma,[or(x(A),x(B))|Delta],Positives) :-`
+    `append(Positives,[x(A),x(B)],NewPositives), `
+    `difcheck(Gamma,Delta,NewPositives).`
+`difcheck(Gamma,[or(A,B)|Delta],Positives) :- %the case where one of A/B is atomic but not the other is covered by moving   `
+    `append(Delta,[A,B],NewDelta),  %atoms to Positives above. but would be more efficient to have more rules?  `
+    `difcheck(Gamma,NewDelta,Positives).`
     
 
-difcheck([or(A,B)|Gamma],Delta,Positives) :-
-    append([A],Gamma,Gamma1),
-    append([B],Gamma,Gamma2),
-    difcheck(Gamma1,Delta,Positives),
-    difcheck(Gamma2,Delta,Positives).
+`difcheck([or(A,B)|Gamma],Delta,Positives) :-`
+    `append([A],Gamma,Gamma1),`
+    `append([B],Gamma,Gamma2),`
+    `difcheck(Gamma1,Delta,Positives),`
+    `difcheck(Gamma2,Delta,Positives).`
 
 
-%conjunction    
-difcheck([and(A,B)|Gamma],Delta,Positives) :-
-    append([A,B],Gamma,NewGamma),
-    difcheck(NewGamma,Delta,Positives).
+`%conjunction    `
+`difcheck([and(A,B)|Gamma],Delta,Positives) :-`
+    `append([A,B],Gamma,NewGamma),`
+    `difcheck(NewGamma,Delta,Positives).`
 
-difcheck(Gamma,[and(x(A),x(B))|Delta],Positives) :-
-    append(Positives,[x(A)],Positives1),
-    append(Positives,[x(B)],Positives2),
-    difcheck(Gamma,Delta,Positives1),
-    difcheck(Gamma,Delta,Positives2).  
-difcheck(Gamma,[and(A,B)|Delta],Positives) :-
-    append(Delta,[A],Delta1),
-    append(Delta,[B],Delta2),
-    difcheck(Gamma,Delta1,Positives),
-    difcheck(Gamma,Delta2,Positives).
+`difcheck(Gamma,[and(x(A),x(B))|Delta],Positives) :-`
+    `append(Positives,[x(A)],Positives1),`
+    `append(Positives,[x(B)],Positives2),`
+    `difcheck(Gamma,Delta,Positives1),`
+    `difcheck(Gamma,Delta,Positives2).  `
+`difcheck(Gamma,[and(A,B)|Delta],Positives) :-`
+    `append(Delta,[A],Delta1),`
+    `append(Delta,[B],Delta2),`
+    `difcheck(Gamma,Delta1,Positives),`
+    `difcheck(Gamma,Delta2,Positives).`
 
  
-%if    --
-%also changed it so that nonAtomic formulas get added to beginning of Gamma to avoid premature termination cause of 0
-%the rules that append atomic formulas to positives have to come before the equiv rules that append nonatomic formulas to delta
+`%if   `
+`%also changed it so that nonAtomic formulas get added to beginning of Gamma to avoid premature termination cause of 0`
+`%the rules that append atomic formulas to positives have to come before the equiv rules that append nonatomic formulas to delta`
 
 `difcheck(Gamma,[ifthen(A,x(B))|Delta],Positives) :-`
     `append([A],Gamma,NewGamma), `
