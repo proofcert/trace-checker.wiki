@@ -125,8 +125,131 @@ Ah, figured it out - the base case needs to be called like so:
 
 ## Somewhat more efficient version, using a separate list for positive atoms (still passes all tests): 
 (note: fixed some errors, added more tests and added the not rules from [this](http://logitext.mit.edu/tutorial) page)
-What is horizontal rue?
-***
+%start
+difcheck(Gamma,Delta) :- 
+    append(Gamma,[0],GammaWithStop), 
+    difcheck(GammaWithStop,Delta,[]).
+
+%axiom
+difcheck(Gamma,Delta,Positives) :- 
+    member(x(P),Gamma),
+    member(x(P),Positives).
+    
+difcheck(Gamma,Delta,Positives) :- member(false,Gamma).
+
+%moving formulas that are already atoms from Delta to positives  
+difcheck(Gamma,[x(P)|Delta],Positives) :- 
+    append(Positives,[x(P)],NewPositives),
+    difcheck(Gamma,Delta,NewPositives).
+
+%moving negative formulas  %was this supposed to be just for atoms though?
+difcheck(Gamma,[not(P)|Delta],Positives) :- difcheck([P|Gamma],Delta,Positives).  
+
+difcheck([not(P)|Gamma],Delta,Positives) :- difcheck(Gamma,[P|Delta],Positives).
+
+
+%disjunction
+
+difcheck(Gamma,[or(x(A),x(B))|Delta],Positives) :-
+    append(Positives,[x(A),x(B)],NewPositives), 
+    difcheck(Gamma,Delta,NewPositives).
+difcheck(Gamma,[or(A,B)|Delta],Positives) :- %the case where one of A/B is atomic but not the other is covered by moving   
+    append(Delta,[A,B],NewDelta),  %atoms to Positives above. but would be more efficient to have more rules?  
+    difcheck(Gamma,NewDelta,Positives).
+    
+
+difcheck([or(A,B)|Gamma],Delta,Positives) :-
+    append([A],Gamma,Gamma1),
+    append([B],Gamma,Gamma2),
+    difcheck(Gamma1,Delta,Positives),
+    difcheck(Gamma2,Delta,Positives).
+
+
+%conjunction    
+difcheck([and(A,B)|Gamma],Delta,Positives) :-
+    append([A,B],Gamma,NewGamma),
+    difcheck(NewGamma,Delta,Positives).
+
+difcheck(Gamma,[and(x(A),x(B))|Delta],Positives) :-
+    append(Positives,[x(A)],Positives1),
+    append(Positives,[x(B)],Positives2),
+    difcheck(Gamma,Delta,Positives1),
+    difcheck(Gamma,Delta,Positives2).  
+difcheck(Gamma,[and(A,B)|Delta],Positives) :-
+    append(Delta,[A],Delta1),
+    append(Delta,[B],Delta2),
+    difcheck(Gamma,Delta1,Positives),
+    difcheck(Gamma,Delta2,Positives).
+
+ 
+%if    --
+%also changed it so that nonAtomic formulas get added to beginning of Gamma to avoid premature termination cause of 0
+%the rules that append atomic formulas to positives have to come before the equiv rules that append nonatomic formulas to delta
+
+`difcheck(Gamma,[ifthen(A,x(B))|Delta],Positives) :-`
+    `append([A],Gamma,NewGamma), `
+    `append(Positives,[x(B)],NewPositives),`
+    `difcheck(NewGamma,Delta,NewPositives).`  
+`difcheck(Gamma,[ifthen(A,B)|Delta],Positives) :-`
+    `append([A],Gamma,NewGamma), `
+    `append(Delta,[B],NewDelta),`
+    `difcheck(NewGamma,NewDelta,Positives).`
+    
+`difcheck([ifthen(x(A),B)|Gamma],Delta,Positives) :-`
+    `append(Positives,[x(A)],NewPositives), `
+    `append([B],Gamma,NewGamma),`
+    `difcheck(Gamma,Delta,NewPositives),`
+    `difcheck(NewGamma,Delta,Positives).`  
+`difcheck([ifthen(A,B)|Gamma],Delta,Positives) :-`
+    `append(Delta,[A],NewDelta), `
+    `append([B],Gamma,NewGamma),`
+    `difcheck(Gamma,NewDelta,Positives),`
+    `difcheck(NewGamma,Delta,Positives).`
+    
+`%moving atomic formulas from head of Gamma to end. NEEDS A STOP`
+
+`difcheck([0|Gamma],Delta,Positives) :- `
+    `!, fail.`
+`%this stop now requires anything appended to Gamma to be added at the head.`
+
+`difcheck([x(P)|Gamma],Delta,Positives) :-`
+    `append(Gamma,[x(P)],NewGamma),`
+    `difcheck(NewGamma,Delta,Positives).    `
+    
+`%se necesita un 'no'`
+
+`moveIfAtom([x(Head)|Rest],Result) :- `
+    `append(Rest,[x(Head)],Result). %misinterpreted the atom thing this whole time! `
+
+`main :- test1, test2, test22, test3, test4, test44, test5, test8, test9, test10, test11.`
+
+`test1 :- difcheck([and(x(a),x(b))],[x(c),or(x(a),x(b))]). %true`  
+`test2 :- difcheck([x(a),x(b)],[and(x(a),x(b))]). %true`  
+`test22 :- difcheck([x(p),x(a),x(b)],[x(q),and(x(a),x(b))]). %same as above but w irrelevant atoms`  
+`test3 :- difcheck([and(x(a),x(b))],[and(x(b),x(a))]). %true`  
+`test4 :- difcheck([or(x(a),x(b))],[or(x(b),x(a))]). %true`  
+`test44 :- difcheck([or(and(x(a),x(b)),x(a))],[or(x(a),and((x(a),x(b))))]).`  
+
+`test5 :- difcheck([or(x(a),x(b))],[x(a),x(b)]). %should be true`  
+`test6 :- difcheck([or(x(a),x(b))],[and(x(a),x(b))]). %should be false `  
+`test7 :- difcheck([ifthen(x(a),x(b)),x(b)],[x(a)]). %should be false`  
+`test8 :- difcheck([x(a),ifthen(x(a),x(b))],[x(b)]). %true`  
+`test9 :- difcheck([ifthen(ifthen(x(a),x(b)),x(a))],[x(a)]). %true`  
+`test10 :- difcheck([],[ifthen(ifthen(ifthen(x(a),false),false),x(a))]). %true`  
+`test11 :- difcheck([],[ifthen(ifthen(ifthen(ifthen(x(a),x(b)),x(b)),x(b)),ifthen(x(a),x(b)))]). %true`  
+`test12 :- difcheck([],[x(something)]). %false`  
+`test13 :- difcheck([x(one)],[and(x(a),x(one))]). %false`  
+`test14 :- difcheck([ifthen(x(a),false)],[x(a)]). %false`  
+
+
+`notRules :- difcheck([],[]).`  
+`deMorgan1 :- difcheck([not(and(x(a),x(b)))],[or(not(x(a)),not(x(b)))]).`  
+`deMorgan11 :- difcheck([or(not(x(a)),not(x(b)))],[not(and(x(a),x(b)))]).`  
+`deMorgan2 :-  difcheck([not(or(x(a),x(b)))],[and(not(x(a)),not(x(b)))]).`  
+`deMorgan3 :- difcheck([ifthen(x(a),x(b))],[or(not(x(a)),x(b))]).`  
+`deMorgan4 :- difcheck([not(ifthen(x(a),x(b)))],[or(x(a),not(x(b)))]).`  
+
+
 
 
 
