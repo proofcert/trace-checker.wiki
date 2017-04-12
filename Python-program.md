@@ -2,6 +2,7 @@
 
 This program treats clauses, literals, and traces as objects, but I have a version that just puts everything in a list of lists as well... Will consider later which is better.
 At the moment the .toProlog() method only works for original clauses, I'm not yet sure how derived clauses should be interpreted in prolog. 
+Note: oops, the code format isn't going very well... in the mean time this code can be seen in workspace/pyparts/convert.py on my c9.
 
 `from string import whitespace`
 
