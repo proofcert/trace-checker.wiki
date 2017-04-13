@@ -148,9 +148,7 @@ Question to decide later (applies to assert version as well): more efficient to 
 
 `difcheck([not(P)|Gamma],Delta,Positives) :- difcheck(Gamma,[P|Delta],Positives).`
 
-
-`%disjunction`
-
+`%disjunction`  
 `difcheck(Gamma,[or(x(A),x(B))|Delta],Positives) :-`
     `append(Positives,[x(A),x(B)],NewPositives), `
     `difcheck(Gamma,Delta,NewPositives).`
@@ -217,10 +215,6 @@ Question to decide later (applies to assert version as well): more efficient to 
     `append(Gamma,[x(P)],NewGamma),`
     `difcheck(NewGamma,Delta,Positives).    `
     
-`%se necesita un 'no'`
-
-`moveIfAtom([x(Head)|Rest],Result) :- `
-    `append(Rest,[x(Head)],Result). %misinterpreted the atom thing this whole time! `
 
 `main :- test1, test2, test22, test3, test4, test44, test5, test8, test9, test10, test11.`
 
@@ -242,8 +236,6 @@ Question to decide later (applies to assert version as well): more efficient to 
 `test13 :- difcheck([x(one)],[and(x(a),x(one))]). %false`  
 `test14 :- difcheck([ifthen(x(a),false)],[x(a)]). %false`  
 
-
-`notRules :- difcheck([],[]).`  
 `deMorgan1 :- difcheck([not(and(x(a),x(b)))],[or(not(x(a)),not(x(b)))]).`  
 `deMorgan11 :- difcheck([or(not(x(a)),not(x(b)))],[not(and(x(a),x(b)))]).`  
 `deMorgan2 :-  difcheck([not(or(x(a),x(b)))],[and(not(x(a)),not(x(b)))]).`  
@@ -254,5 +246,6 @@ Question to decide later (applies to assert version as well): more efficient to 
 
 
 
-## Soon to come: the same concept, implemented using Prolog's dynamic database instead of a separate list. 
+## More efficient still: the same concept, implemented using Prolog's dynamic database instead of a separate list. 
+I've implemented this and it now works on all the above tests! It is in the 'proofAssert1.pl' file on my workspace. 
     
