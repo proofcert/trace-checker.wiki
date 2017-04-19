@@ -6,3 +6,4 @@ Miller's [slides](http://www.lix.polytechnique.fr/~dale/pisa14/lecture4.pdf)
 
 ## Confusion
 In the example problem, conjunctions are always positive formulas and disjunctions are always negative... I suspect for my type of resolution problem, this will always be the case, but should confirm.
+Also, in the Pfenning's notes he said somewhere that conjunction is negative while disjunction is positive? Go back and find the direct quote. My notes might be wrong.
