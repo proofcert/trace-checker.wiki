@@ -13,17 +13,17 @@ Currently the checker works with the help of a trace, with theorems that aren't 
 
 
 * in trace for test4,
-I don't understand the order of backtracking, which I should:
- Redo: (13) check([], foc(and(x(a), x(b)))) ? creep
-^  Call: (14) retract(storage(_7132)) ? creep
-^  Exit: (14) retract(storage(and(x(a), x(b)))) ? creep
-   Call: (14) fail ? creep
-   Fail: (14) fail ? creep
-   Fail: (13) check([], foc(and(x(a), x(b)))) ? creep
-^  Redo: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep
-^  Fail: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep
-   Redo: (13) clausa(-1, _7120) ? creep
-   Exit: (13) clausa(-1, and(x(a), x(not(b)))) ? creep
-^  Call: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep
-^  Exit: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep
-^  Call: (13) assert(storage(and(x(a), x(not(b))))) ? creep
+I don't understand the order of backtracking, which I should:  
+ Redo: (13) check([], foc(and(x(a), x(b)))) ? creep  
+^  Call: (14) retract(storage(_7132)) ? creep  
+^  Exit: (14) retract(storage(and(x(a), x(b)))) ? creep  
+   Call: (14) fail ? creep  
+   Fail: (14) fail ? creep  
+   Fail: (13) check([], foc(and(x(a), x(b)))) ? creep  
+^  Redo: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep  
+^  Fail: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep  
+   Redo: (13) clausa(-1, _7120) ? creep  
+   Exit: (13) clausa(-1, and(x(a), x(not(b)))) ? creep  
+^  Call: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
+^  Exit: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
+^  Call: (13) assert(storage(and(x(a), x(not(b))))) ? creep  
