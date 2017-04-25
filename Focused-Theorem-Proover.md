@@ -27,3 +27,5 @@ I don't understand the order of backtracking, which I should:
 ^  Call: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
 ^  Exit: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
 ^  Call: (13) assert(storage(and(x(a), x(not(b))))) ? creep  
+
+* I may try implementing the same algorithm with lists, which I think are somewhat easier to follow when debugging, fix the problem, and then translate it back into using prolog's database...
