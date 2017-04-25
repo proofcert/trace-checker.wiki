@@ -11,6 +11,19 @@ Currently the checker works with the help of a trace, with theorems that aren't 
 
  The problem is how something asserted/retracted isn't automatically undone as the query backtracks. My algorithm is currently at a point where it's backtracking too far for one set of sample problems (the nested ones), causing them to fail -- but changing where it backtracks to then causes the other set of problems to fail. I'm sure there's a way around this, and I'm currently working on it. 
 
-To do: 
-translate and test checker on some larger traces (this should work as it is now, if I can find a trace that doesn't derive more than 2 literals at once -- otherwise it would need to be expressed as nested, I think);  
-fix this problem with the backtracking
+
+* in trace for test4,
+I don't understand the order of backtracking, which I should:
+ Redo: (13) check([], foc(and(x(a), x(b)))) ? creep
+^  Call: (14) retract(storage(_7132)) ? creep
+^  Exit: (14) retract(storage(and(x(a), x(b)))) ? creep
+   Call: (14) fail ? creep
+   Fail: (14) fail ? creep
+   Fail: (13) check([], foc(and(x(a), x(b)))) ? creep
+^  Redo: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep
+^  Fail: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep
+   Redo: (13) clausa(-1, _7120) ? creep
+   Exit: (13) clausa(-1, and(x(a), x(not(b)))) ? creep
+^  Call: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep
+^  Exit: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep
+^  Call: (13) assert(storage(and(x(a), x(not(b))))) ? creep
