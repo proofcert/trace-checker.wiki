@@ -5,7 +5,12 @@ Miller's [slides](http://www.lix.polytechnique.fr/~dale/pisa14/lecture4.pdf)
 
 
 ## Confusion
-In the example problem, conjunctions are always positive formulas and disjunctions are always negative... I suspect for my type of resolution problem, this will always be the case, but should confirm.
-Also, in the Pfenning's notes he said somewhere that conjunction is negative while disjunction is positive? Go back and find the direct quote. My notes might be wrong.
+I'm beginning to understand backtracking so much more! 
 
-In the rule system on Miller's slides, all the variables are defined (e.g. P refers to a positive formula; C refers to either a positive formula or a negative atom), however A and B are never defined. From context I'm assuming they are either positive or negative atoms, but should check.
+Currently the checker works with the help of a trace, with theorems that aren't nested (that is, it can prove [-a&-b, a&-b, -a&b, a^b] by itself or with the help of the trace, but only when the formulas are already broken down like that. It could not prove  (-a&-b) || (a&-b) || (-a&b) || (a^b). 
+
+ The problem is how something asserted/retracted isn't automatically undone as the query backtracks. My algorithm is currently at a point where it's backtracking too far for one set of sample problems (the nested ones), causing them to fail -- but changing where it backtracks to then causes the other set of problems to fail. I'm sure there's a way around this, and I'm currently working on it. 
+
+To do: 
+translate and test checker on some larger traces (this should work as it is now, if I can find a trace that doesn't derive more than 2 literals at once -- otherwise it would need to be expressed as nested, I think);  
+fix this problem with the backtracking
