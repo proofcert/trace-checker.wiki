@@ -32,5 +32,5 @@ I don't understand the order of backtracking, which I should:
 
 * Writing the program with lists definitely helped me to see what was going on! Turns out what was going on was that several of the test cases I was using for checking nested clauses were actually invalid or had a typo, I just had to look at them again. I think the program's been fine for days now. Ah well. 
 
-* question about negating P from the cut or not?  
+* question about negating P from the cut or not?  and then when asserting the derived clause; negative/positive?
 * figure out why template.pl and testExample.pl give different output?
