@@ -34,3 +34,14 @@ I don't understand the order of backtracking, which I should:
 
 * question about negating P from the cut or not?  and then when asserting the derived clause; negative/positive?
 * figure out why template.pl and testExample.pl give different output?
+
+### Doing a new version where the cut rule is implemented differently
+* Using the cut rule from Pfenning's lecture; introduction of (arbitrary) lemma A into the search:  
+Gamma |- A      Gamma, A |- C
+Gamma |- C
+
+Which I negate the left side to make into single-sided: 
+|- -Gamma, A       |- -Gamma, -A, C
+|- -Gamma, C
+
+
