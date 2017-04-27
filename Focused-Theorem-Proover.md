@@ -42,7 +42,7 @@ Gamma |- C
 
 Where AL and AR represent A left and A right. I'm hoping by left and right he just means that one is the negation of the other.
 
-I negate the left side to make into single-sided: 
+I negate the left side to make into single-sided:   
 |- -Gamma, A       |- -Gamma, -A, C  
 |- -Gamma, C
 
