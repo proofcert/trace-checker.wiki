@@ -37,13 +37,13 @@ I don't understand the order of backtracking, which I should:
 
 ### Doing a new version where the cut rule is implemented differently
 * Using the cut rule from Pfenning's lecture; introduction of (arbitrary) lemma A into the search:  
-Gamma |- AL      Gamma, AR |- C  
+Gamma |- Ar      Gamma, Al |- C  
 Gamma |- C  
 
-Where AL and AR represent A left and A right. I'm hoping by left and right he just means that one is the negation of the other.
+Where Al and Ar represent A left and A right. I'm hoping by left and right he just means that one is the negation of the other. If this is case, negating Al would yield Ar and vice versa. 
 
 I negate the left side to make into single-sided:   
-|- -Gamma, A       |- -Gamma, -A, C  
+|- -Gamma, A       |- -Gamma, A, C  
 |- -Gamma, C
 
 
