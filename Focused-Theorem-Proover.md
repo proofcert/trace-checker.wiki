@@ -45,3 +45,5 @@ For the version using the cut rule, it doesn't terminate on either of the two ex
    Redo: (27) check([], [not(x(b)), not(x(a)), and(not(x(a)), x(b)), and(not(x(a)), not(x(b))), and(x(a), not(x(b))), and(x(a), x(b))], foc(x(a))) ? creep
 
 This is part of the trace right after the choosing clause 3 (not(a)^b) from decideList fails (or should) because foc(b) fails. I don't see why in the next line, however, it winds up with foc(a) and seems to be jumping to an entirely different branch in the code...
+
+One problem seems to be that the proover is not getting back to the initial decide after a cut (where it decides on a clause from the decidelist to focus on), to decide on one of the other options (what is necessary). However I'm not sure if this is because it is in some infinite loop or because there are just many wrong branches it must exhaust before backtracking to that level. 
