@@ -33,4 +33,5 @@ I negate the left side to make into single-sided:
 
 ## List-based focused proover
 The latest code is at: https://ide.c9.io/xavxav/prolog in focList1.pl
-It works independently for the example from tracecheck's readme, but doesn't terminate on the slightly larger example from the SAT competition's [website](http://www.satcompetition.org/2013/certunsat.shtml)
+It works independently for the example from tracecheck's readme, but doesn't terminate on the slightly larger example from the SAT competition's [website](http://www.satcompetition.org/2013/certunsat.shtml).
+I assume this is because it's not efficient enough, but to confirm this I should invent a greater variety of problems of the size of the first example, and make sure they all work. 
