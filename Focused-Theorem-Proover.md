@@ -37,3 +37,11 @@ It works independently for the example from tracecheck's readme, but doesn't ter
 I assume this is because it's not efficient enough, but to confirm this I should invent a greater variety of problems of the size of the first example, and make sure they all work. 
 
 For the version using the cut rule, it doesn't terminate on either of the two examples. However, if I manually change the order of the DecideList to the order that I know works (from the proof we did by hand), it does work. This could mean either that the proover isn't efficient enough using cut rule, or that something gets stuck in an infinite loop if it doesn't immediately find the right order. 
+
+
+   Fail: (20) check([1], [x(a), and(not(x(a)), x(b)), and(not(x(a)), not(x(b))), and(x(a), not(x(b))), and(x(a), x(b))], foc(x(b))) ? creep
+   Redo: (28) lists:member(not(x(a)), [not(x(b)), not(x(a)), and(not(x(a)), x(b)), and(not(x(a)), not(x(b))), and(x(a), not(x(...))), and(x(...), x(...))]) ? creep
+   Fail: (28) lists:member(not(x(a)), [not(x(b)), not(x(a)), and(not(x(a)), x(b)), and(not(x(a)), not(x(b))), and(x(a), not(x(...))), and(x(...), x(...))]) ? creep
+   Redo: (27) check([], [not(x(b)), not(x(a)), and(not(x(a)), x(b)), and(not(x(a)), not(x(b))), and(x(a), not(x(b))), and(x(a), x(b))], foc(x(a))) ? creep
+
+This is part of the trace right after the choosing clause 3 (not(a)^b) from decideList fails (or should) because foc(b) fails. I don't see why in the next line, however, it winds up with foc(a) and seems to be jumping to an entirely different branch in the code...
