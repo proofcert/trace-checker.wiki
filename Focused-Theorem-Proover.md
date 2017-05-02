@@ -12,22 +12,6 @@ Currently the checker works with the help of a trace, with theorems that aren't 
  The problem is how something asserted/retracted isn't automatically undone as the query backtracks. My algorithm is currently at a point where it's backtracking too far for one set of sample problems (the nested ones), causing them to fail -- but changing where it backtracks to then causes the other set of problems to fail. I'm sure there's a way around this, and I'm currently working on it. 
 
 
-* in trace for test4,
-I don't understand the order of backtracking, which I should:  
- Redo: (13) check([], foc(and(x(a), x(b)))) ? creep  
-^  Call: (14) retract(storage(_7132)) ? creep  
-^  Exit: (14) retract(storage(and(x(a), x(b)))) ? creep  
-   Call: (14) fail ? creep  
-   Fail: (14) fail ? creep  
-   Fail: (13) check([], foc(and(x(a), x(b)))) ? creep  
-^  Redo: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep  
-^  Fail: (13) retract(clausa(-1, and(x(a), x(b)))) ? creep  
-   Redo: (13) clausa(-1, _7120) ? creep  
-   Exit: (13) clausa(-1, and(x(a), x(not(b)))) ? creep  
-^  Call: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
-^  Exit: (13) retract(clausa(-1, and(x(a), x(not(b))))) ? creep  
-^  Call: (13) assert(storage(and(x(a), x(not(b))))) ? creep  
-
 * I may try implementing the same algorithm with lists, which I think are somewhat easier to follow when debugging, fix the problem, and then translate it back into using prolog's database...
 
 * Writing the program with lists definitely helped me to see what was going on! Turns out what was going on was that several of the test cases I was using for checking nested clauses were actually invalid or had a typo, I just had to look at them again. I think the program's been fine for days now. Ah well. 
@@ -37,13 +21,16 @@ I don't understand the order of backtracking, which I should:
 
 ### Doing a new version where the cut rule is implemented differently
 * Using the cut rule from Pfenning's lecture; introduction of (arbitrary) lemma A into the search:  
-Gamma |- Ar      Gamma, Al |- C  
+Gamma |- A      Gamma, A |- C  
 Gamma |- C  
 
 Where Al and Ar represent A left and A right. I'm hoping by left and right he just means that one is the negation of the other. If this is case, negating Al would yield Ar and vice versa. 
 
 I negate the left side to make into single-sided:   
-|- -Gamma, A       |- -Gamma, A, C  
+|- -Gamma, A       |- -Gamma, -A, C  
 |- -Gamma, C
 
 
+## List-based focused proover
+The latest code is at: https://ide.c9.io/xavxav/prolog in focList1.pl
+It works independently for the example from tracecheck's readme, but doesn't terminate on the slightly larger example from the SAT competition's [website](http://www.satcompetition.org/2013/certunsat.shtml)
