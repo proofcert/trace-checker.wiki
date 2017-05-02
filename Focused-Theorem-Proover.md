@@ -47,3 +47,21 @@ For the version using the cut rule, it doesn't terminate on either of the two ex
 This is part of the trace right after the choosing clause 3 (not(a)^b) from decideList fails (or should) because foc(b) fails. I don't see why in the next line, however, it winds up with foc(a) and seems to be jumping to an entirely different branch in the code...
 
 One problem seems to be that the proover is not getting back to the initial decide after a cut (where it decides on a clause from the decidelist to focus on), to decide on one of the other options (what is necessary). However I'm not sure if this is because it is in some infinite loop or because there are just many wrong branches it must exhaust before backtracking to that level. 
+
+* Made-up example:
+1 -3 -7 0 0
+2 -3 7 0 0 
+3 -1 -2 0 0
+4 -1 2 0 0
+5 1 3 0 0
+6 -1 0 3 4 0
+7 3 0 6 5 0
+8 -3 0 1 2 0
+9 0 8 7 0
+
+Independently of the cut, the theorem works on the proover: 
+or(and(not(x(1)),not(x(3))),or(and(x(1),not(x(2))),or(and(x(1),x(2)),or(and(x(3),x(7)),and(x(3),not(x(7)))))))
+
+It also works with the addition of the chains and using the cut rule: [[6,[3,4],not(x(1))],[7,[6,5],x(3)],[8,[1,2],not(x(3))],[9,[8,9],false]]
+
+However, I notice that if I change one of the literals in a derived clause to something that cannot be derived, the query still works. This makes sense, as of course the theorem is still true, is this the behavior we want? If there is a mistake made by the SAT solver but the end result is still correct, do we want to indicate there was a problem with the SAT solver? 
