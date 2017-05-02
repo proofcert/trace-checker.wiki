@@ -35,3 +35,5 @@ I negate the left side to make into single-sided:
 The latest code is at: https://ide.c9.io/xavxav/prolog in focList1.pl
 It works independently for the example from tracecheck's readme, but doesn't terminate on the slightly larger example from the SAT competition's [website](http://www.satcompetition.org/2013/certunsat.shtml). However, if I take the first derived clause and add it to the theorem, it works (essentially it works on a smaller part of the problem). 
 I assume this is because it's not efficient enough, but to confirm this I should invent a greater variety of problems of the size of the first example, and make sure they all work. 
+
+For the version using the cut rule, it doesn't terminate on either of the two examples. However, if I manually change the order of the DecideList to the order that I know works (from the proof we did by hand), it does work. This could mean either that the proover isn't efficient enough using cut rule, or that something gets stuck in an infinite loop if it doesn't immediately find the right order. 
