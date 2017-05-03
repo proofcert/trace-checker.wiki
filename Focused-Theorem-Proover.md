@@ -96,3 +96,11 @@ And the method corresponding to this version:  check(DL,SL,unfk([not(x(P))|Gamma
     append([not(x(P))],SL,SL1), check(DL,SL1,unfk(Gamma)).
 
 Obviously there are some differences between the implementation of the two methods, but they seem to treat the list in the same way, so I don't see why one should get the appropriate empty list while the other sets it to a variable...
+
+It's not some malfunction with the prolog interpreter either:   
+?- assert(checking([a])).  
+?- checking([X|Y]).  
+X = a,  
+Y = [].  
+Therefore must be something weird about my code.
+
