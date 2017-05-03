@@ -64,4 +64,13 @@ or(and(not(x(1)),not(x(3))),or(and(x(1),not(x(2))),or(and(x(1),x(2)),or(and(x(3)
 
 It also works with the addition of the chains and using the cut rule: [[6,[3,4],not(x(1))],[7,[6,5],x(3)],[8,[1,2],not(x(3))],[9,[8,9],false]]
 
-However, I notice that if I change one of the literals in a derived clause to something that cannot be derived, the query still works. This makes sense, as of course the theorem is still true, is this the behavior we want? If there is a mistake made by the SAT solver but the end result is still correct, do we want to indicate there was a problem with the SAT solver? 
+However, I notice that if I change one of the literals in a derived clause to something that cannot be derived, the query still works. This makes sense, as of course the theorem is still true, is this the behavior we want? If there is a mistake made by the SAT solver but the end result is still correct, do we want to indicate there was a problem with the SAT solver?
+
+## Bugs
+check(cert([], []), [], unfk([x(a), not(x(b))|_7058])) ?   
+   Call: (11) isPositive(x(a)) ?   
+   Exit: (11) isPositive(x(a)) ?   
+   Call: (11) check(cert([], []), [(-1, x(a))], unfk([not(x(b))|_7058])) ?  
+   Call: (12) check(cert([], []), [(-1, not(x(b))),  (-1, x(a))], unfk(_7058)) ?  not(b) was the only thing in the list, so this should be unfk([])
+   Exit: (12) check(cert([], []), [(-1, not(x(b))),  (-1, x(a))], unfk([true|_7116])) ?   
+   Exit: (11) check(cert([], []), [(-1, x(a))], unfk([not(x(b)), true|_7116])) ?   
