@@ -77,7 +77,8 @@ check(cert([], []), [], unfk([x(a), not(x(b))|_7058])) ?
    Exit: (12) check(cert([], []), [(-1, not(x(b))),  (-1, x(a))], **unfk([true|_7116])**) ?   
    Exit: (11) check(cert([], []), [(-1, x(a))], unfk([not(x(b)), true|_7116])) ?    
 
-This is the method where this occurs: check(cert([I|Rest],DL), SL, unfk([Formula|Gamma])) :-  
+This is the method where this occurs:   
+check(cert([I|Rest],DL), SL, unfk([Formula|Gamma])) :-  
     isPositive(Formula), check(cert(Rest,DL), [(I,Formula)|SL], unfk(Gamma)).
 
 This is odd because I haven't had this behavior from prolog before. For reference, this is how the same call worked in a previous version:   
@@ -90,7 +91,7 @@ This is odd because I haven't had this behavior from prolog before. For referenc
    Call: (11) check([], [x(a)], unfk([not(x(b))])) ?  
    Call: (12) lists:append([not(x(b))], [x(a)], _7116) ?  
    Exit: (12) lists:append([not(x(b))], [x(a)], [not(x(b)), x(a)]) ?  
-   Call: (12) check([], [not(x(b)), x(a)], **unfk([])**) ? 
+   Call: (12) check([], [not(x(b)), x(a)], **unfk([])**) ?   
 And the method corresponding to this version:  check(DL,SL,unfk([not(x(P))|Gamma])) :-  
     append([not(x(P))],SL,SL1), check(DL,SL1,unfk(Gamma)).
 
