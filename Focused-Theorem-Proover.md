@@ -59,12 +59,14 @@ One problem seems to be that the proover is not getting back to the initial deci
 8 -3 0 1 2 0  
 9 0 8 7 0  
 
-p cnf 
+I confirmed it by making a corresponding DIMACs file and testing it. This is indeed unsatisfiable.
 
 Independently of the cut, the theorem works on the proover: 
 or(and(not(x(1)),not(x(3))),or(and(x(1),not(x(2))),or(and(x(1),x(2)),or(and(x(3),x(7)),and(x(3),not(x(7)))))))
 
-It also works with the addition of the chains and using the cut rule: [[6,[3,4],not(x(1))],[7,[6,5],x(3)],[8,[1,2],not(x(3))],[9,[8,9],false]]
+It also works with the addition of the chains and using the cut rule.
+
+I think I'll look on one of the random generators because it is very inefficient to create unsat problems by hand.
 
 * The updated version of the cut now works with our example from trace's Readme, and from the SAT competition example. However, not with one of the benchmark problems, pigeonhole.
 
