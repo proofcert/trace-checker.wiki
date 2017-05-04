@@ -77,7 +77,7 @@ p cnf 4 8
 * note to self: opening compressed files: tar -xzf downloaded_file.tar.gz 
 * Checked booleforce on several randomly selected SAT problems from uf20-91. CHecked random unsat problems from uuf175-753. Booleforce requires removing a space in the first line, and the last two lines. Otherwise works as expected!
 If I later want to test more efficiently, I should write a small program that makes those modifications automatically and also runs booleforce on the resulting file.
-* Note: I've just noticed that in at least one case, the indexes of derived clauses are not incremented by 1. For this example, see booleforce-1.2/traces/pret6025. Around line 60, this begins to occur. This bears further investigation to ascertain if it's user error or a problem with booleforce. There should be no effect on the outcome of my checker if the weird indexing is consistent with the antecedent lists, but if the antecedent list refers to the true index of a clause while that clause has a different index, this is obviously an issue.
+* Note: I've just noticed that the indexes of derived clauses are not always incremented by 1 (as I had understood would be the case). For this example, see any of the larger traces in booleforce-1.2/traces/. Scrolling down, one sees after some point that the line number doesn't match the clause's index. This bears further investigation to ascertain if it's user error or a problem with booleforce. There should be no effect on the outcome of my checker if the weird indexing is consistent with the antecedent lists, but if the antecedent list refers to the true index of a clause while that clause has a different index, this is obviously an issue.
 
 
 
