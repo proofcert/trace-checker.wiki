@@ -64,7 +64,7 @@ or(and(not(x(1)),not(x(3))),or(and(x(1),not(x(2))),or(and(x(1),x(2)),or(and(x(3)
 
 It also works with the addition of the chains and using the cut rule: [[6,[3,4],not(x(1))],[7,[6,5],x(3)],[8,[1,2],not(x(3))],[9,[8,9],false]]
 
-However, I notice that if I change one of the literals in a derived clause to something that cannot be derived, the query still works. This makes sense, as of course the theorem is still true, is this the behavior we want? If there is a mistake made by the SAT solver but the end result is still correct, do we want to indicate there was a problem with the SAT solver?
+* The updated version of the cut now works with our example from trace's Readme, and from the SAT competition example. However, not with one of the benchmark problems, pigeonhole.
 
 ## Bugs
 * Setting empty list to an arbitrary variable (that makes the query succeed when it shouldn't)
