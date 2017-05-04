@@ -49,15 +49,17 @@ This is part of the trace right after the choosing clause 3 (not(a)^b) from deci
 One problem seems to be that the proover is not getting back to the initial decide after a cut (where it decides on a clause from the decidelist to focus on), to decide on one of the other options (what is necessary). However I'm not sure if this is because it is in some infinite loop or because there are just many wrong branches it must exhaust before backtracking to that level. 
 
 * Made-up example:
-1 -3 -7 0 0
-2 -3 7 0 0 
-3 -1 -2 0 0
-4 -1 2 0 0
-5 1 3 0 0
-6 -1 0 3 4 0
-7 3 0 6 5 0
-8 -3 0 1 2 0
-9 0 8 7 0
+1 -3 -7 0 0  
+2 -3 7 0 0   
+3 -1 -2 0 0  
+4 -1 2 0 0  
+5 1 3 0 0  
+6 -1 0 3 4 0  
+7 3 0 6 5 0  
+8 -3 0 1 2 0  
+9 0 8 7 0  
+
+p cnf 
 
 Independently of the cut, the theorem works on the proover: 
 or(and(not(x(1)),not(x(3))),or(and(x(1),not(x(2))),or(and(x(1),x(2)),or(and(x(3),x(7)),and(x(3),not(x(7)))))))
