@@ -1,0 +1,5 @@
+As I'm working on getting example traces that the checker fails on but that are also small enough to debug, I am working with this [page](http://toughsat.appspot.com/) which comments: 
+ "c = log(2^k/(2^k - 1))-1, where k is the number of literals per clause, c is the critical clause-to-variables ratio, and the logarithm is taken base 2. A given k-CNF instance with a clause-to-variables ratio less than this critical value is very likely to be satisfiable, and one with a ratio higher than this critical value is unlikely to be satisfiable." This is just a heuristic and not a set formula, but nonetheless I converted it to this a the following [formula](https://docs.google.com/document/d/1Yk-mW00AGbTk64MFROnPr6PCn9Avu5K2qeTjsNUnJeA/edit?usp=sharing).
+
+
+This paper http://robotics.stanford.edu/~shoham/www%20papers/CP04randomsat.pdf might have a bit more information.  
