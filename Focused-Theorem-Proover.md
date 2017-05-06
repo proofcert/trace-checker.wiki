@@ -70,41 +70,6 @@ I think I'll look on one of the random generators because it is very inefficient
 
 * The updated version of the cut now works with our example from trace's Readme, and from the SAT competition example. However, not with one of the benchmark problems, pigeonhole.
 
-## Bugs
-* Setting empty list to an arbitrary variable (that makes the query succeed when it shouldn't)
-check(cert([], []), [], unfk([x(a), not(x(b))|_7058])) ?   
-   Call: (11) isPositive(x(a)) ?   
-   Exit: (11) isPositive(x(a)) ?   
-   Call: (11) check(cert([], []), [(-1, x(a))], **unfk([not(x(b))|_7058]))** ?  
-   Call: (12) check(cert([], []), [(-1, not(x(b))),  (-1, x(a))],** unfk(_7058)**) ?    
-             not(b) was the only thing in the list, so this should be unfk([])
-   Exit: (12) check(cert([], []), [(-1, not(x(b))),  (-1, x(a))], **unfk([true|_7116])**) ?   
-   Exit: (11) check(cert([], []), [(-1, x(a))], unfk([not(x(b)), true|_7116])) ?    
-
-This is the method where this occurs:   
-check(cert([I|Rest],DL), SL, unfk([Formula|Gamma])) :-  
-    isPositive(Formula), check(cert(Rest,DL), [(I,Formula)|SL], unfk(Gamma)).
-
-This is odd because I haven't had this behavior from prolog before. For reference, this is how the same call worked in a previous version:   
-
-  Call: (10) check([], [], unfk([x(a), not(x(b))])) ?  
-   Call: (11) isPositive(x(a)) ?  
-   Exit: (11) isPositive(x(a)) ?  
-   Call: (11) lists:append([x(a)], [], _7092) ?  
-   Exit: (11) lists:append([x(a)], [], [x(a)]) ?  
-   Call: (11) check([], [x(a)], unfk([not(x(b))])) ?  
-   Call: (12) lists:append([not(x(b))], [x(a)], _7116) ?  
-   Exit: (12) lists:append([not(x(b))], [x(a)], [not(x(b)), x(a)]) ?  
-   Call: (12) check([], [not(x(b)), x(a)], **unfk([])**) ?   
-And the method corresponding to this version:  check(DL,SL,unfk([not(x(P))|Gamma])) :-  
-    append([not(x(P))],SL,SL1), check(DL,SL1,unfk(Gamma)).
-
-Obviously there are some differences between the implementation of the two methods, but they seem to treat the list in the same way, so I don't see why one should get the appropriate empty list while the other sets it to a variable...
-
-It's not some malfunction with the prolog interpreter either:   
-?- assert(checking([a])).  
-?- checking([X|Y]).  
-X = a,  
-Y = [].  
-Therefore must be something weird about my code.
+## Bugs and improvements 
+It might be a good idea to start timing and comparing execution: https://coderwall.com/p/laduzw/how-to-measure-execution-time-in-swi-prolog 
 
