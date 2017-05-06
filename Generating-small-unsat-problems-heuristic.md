@@ -3,3 +3,5 @@ As I'm working on getting example traces that the checker fails on but that are 
 
 
 This paper http://robotics.stanford.edu/~shoham/www%20papers/CP04randomsat.pdf might have a bit more information.  
+
+Ok, I got tired of calculus and am now using the program at prolog/workspace/pyparts/critical.py to find the smallest possible problems that are likely to be unsat. This was a much quicker way and a better solution to an integer problem with at least as many constraints as variables, not sure why I thought to optimize it first...
