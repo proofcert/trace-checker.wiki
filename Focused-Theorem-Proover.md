@@ -73,3 +73,7 @@ I think I'll look on one of the random generators because it is very inefficient
 ## Bugs and improvements 
 It might be a good idea to start timing and comparing execution: https://coderwall.com/p/laduzw/how-to-measure-execution-time-in-swi-prolog 
 
+* I can optimize for efficiency and hopefully solve problems that are currently not terminating in a reasonable amount of time later; however, I really need to find what's going on in the cases where the checker terminates and gives the wrong answer.   
+  A couple of ways I'll go about this: implement more helpful debugging messages  
+  Create more relatively small examples in the hopes of replicating the issue (so far it's only occurred in problems too large to really go through and check the logic)   
+  Could the assumption that we only need to decide on -1 once each branch be wrong? Even if it is, that's not what's causing the current problem. I made another program where -1 can be decided on more than once and it still failed on the same examples, so I can eliminate that issue. 
