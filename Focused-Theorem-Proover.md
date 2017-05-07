@@ -77,3 +77,4 @@ It might be a good idea to start timing and comparing execution: https://coderwa
  * A couple of ways I'll go about this: implement more helpful debugging messages  
 *  Create more relatively small examples in the hopes of replicating the issue (so far it's only occurred in problems too large to really go through and check the logic)   
 *  Could the assumption that we only need to decide on -1 once each branch be wrong? Even if it is, that's not what's causing the current problem. I made another program where -1 can be decided on more than once and it still failed on the same examples, so I can eliminate that issue. 
+* I should also create some examples to test for false positives, currently I have only one test case for this.
