@@ -37,7 +37,9 @@ for the resolvent."
 
 ## Example sat & unsat problems     
 [Benchmark problems](http://www.cs.ubc.ca/~hoos/SATLIB/benchm.html);    
-[This](https://github.com/domoritz/SoSAT/tree/master/instances) repo on github
+[This](https://github.com/domoritz/SoSAT/tree/master/instances) repo on github 
+I've been using this [SAT generator](http://toughsat.appspot.com/) to get problems of potentially debuggable size and forcing them to be unsat. I also had some fun with the heuristic they give for likelihood of being satisfiable.  
+Benchmarks from this other [SAT competition](http://www.satcompetition.org/) 
 
 ## Traces of example problems
 * Currently getting "libboolefoce: printing of resolution trace not supported" written in the file specified for trace output. Tried -t and -T options for ./booleforce command, as well as rerunning ./configure with the --trace flag. Will continue working on this. It's worth noting I may have messed something up while trying the fix the WError problem.
