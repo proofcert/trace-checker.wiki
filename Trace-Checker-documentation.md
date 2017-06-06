@@ -1,13 +1,13 @@
 ## Terminology
 * piecewise regular input resolution proof: regular means variables are resolved at most once. (regular input resolution proof is also called a "trivial proof")
-* "input resolution" iff each resolution step resolves at most one non-input clause (need to figure this out)
-* trace: compact representation of general resolution proof, consisting of chains and original clauses (original as opposed to derived -- also, the chains can include derived clauses) 
+* "input resolution" iff each resolution step resolves at most one non-input clause
+* trace: compact representation of general resolution proof, consisting of chains and original clauses (original as opposed to derived -- also, the chains can include indexes of derived clauses) 
 * chains: parts of the proof that are themselves regular input resolution proofs
-* learned clauses: ?
+* learned clauses: derived clauses 
 * CNF: conjunctive normal form
 * DPLL: backtracking based search algorithm
 * chain input clauses are called antecedents 
-* final resolvent is just referred to as resolvent (but understand "resolvent" a bit better)
+* final resolvent is just referred to as resolvent 
 * Kleene star operation: V* is the set of all strings over symbols in V, plus the empty string.
 
 
