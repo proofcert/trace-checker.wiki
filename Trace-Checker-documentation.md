@@ -22,12 +22,12 @@ This is an original clause: index 3, literals 1, -2, terminates in 0. The list o
 5 1 0 3 1 0
 This is a derived clause with index 5, literal 1, and derived from resolution of clauses 1 and 3.
 
-I'm sure there's a more elegant way to put it, but "resolving a literal" with another literal seems to be simply taking the literal that is common to both of them. By this measure, if we have 
+Resolving a literal, or applying the resolution rule:  
 1 7 77 0 0
 2 -7 77 0 0
 The resolution of those two would be: 3 77 0 1 2
 
-"Furthermore, trivial clauses and clauses with multiple occurrences of the
+Syntax details: "Furthermore, trivial clauses and clauses with multiple occurrences of the
 same literal can not be resolved.  The list of antecedents is not allowed
 to contain the same idx twice. All antecedents have to be used in the proof
 for the resolvent."
